@@ -51,7 +51,10 @@ export class StartMenuComponent {
           <span class="w11-avatar" aria-hidden="true">AG</span>
           <span>Alberto GonzDev</span>
         </div>
-        <span style="font-size:12px;color:var(--text-3);" title="Door OS Pro · Build 26100">⏻</span>
+        <button type="button" class="w11-power-btn" id="w11-power-btn" title="Door OS Pro · Build 26100" aria-label="Estado de energía de Door OS">⏻</button>
+      </div>
+      <div class="w11-power-toast" id="w11-power-toast" hidden>
+        Door OS nunca se apaga: UNO sigue moviendo los hilos en segundo plano.
       </div>
     `;
 
@@ -75,6 +78,13 @@ export class StartMenuComponent {
         if (id) this.windowManager.open(id);
         this.close();
       });
+    });
+
+    const powerBtn = this.hostEl.querySelector("#w11-power-btn");
+    const powerToast = this.hostEl.querySelector("#w11-power-toast");
+    powerBtn?.addEventListener("click", () => {
+      if (!powerToast) return;
+      powerToast.hidden = !powerToast.hidden;
     });
   }
 
@@ -114,5 +124,7 @@ export class StartMenuComponent {
   close() {
     this.isOpen = false;
     this.hostEl.hidden = true;
+    const toast = this.hostEl.querySelector("#w11-power-toast");
+    if (toast) toast.hidden = true;
   }
 }
