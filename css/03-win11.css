@@ -1137,314 +1137,87 @@
 
 
 /* ==========================================================================
-   Factoría IA · Ascensión Cósmica & Cerebro Titiritero (Windows 11 Fluent)
+   Factoría IA · Monitor de Arquitectura y Copilotos (Door OS Fluent)
    ========================================================================== */
-.w11-cosmic-banner {
-  background:
-    radial-gradient(circle at 88% 18%, rgba(250, 204, 21, 0.16), transparent 46%),
-    radial-gradient(circle at 12% 85%, rgba(76, 194, 255, 0.18), transparent 52%),
-    var(--mica-surface);
-  border-color: rgba(250, 204, 21, 0.35);
-}
-
-.w11-cosmic-top-row {
+.w11-factory-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
-.w11-cosmic-badge {
-  background: linear-gradient(90deg, rgba(250, 204, 21, 0.22), rgba(76, 194, 255, 0.22));
-  color: #fde047;
-  border: 1px solid rgba(250, 204, 21, 0.4);
-}
-
-[data-theme="light"] .w11-cosmic-badge {
-  color: #854d0e;
-  background: rgba(250, 204, 21, 0.28);
-}
-
-.w11-cosmic-heading {
-  background: linear-gradient(90deg, #fef08a 0%, #facc15 42%, #4cc2ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-[data-theme="light"] .w11-cosmic-heading {
-  background: linear-gradient(90deg, #92400e 0%, #b45309 42%, #0067c0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.w11-cosmic-stage {
+.w11-factory-pipeline {
   display: grid;
-  grid-template-columns: minmax(255px, 290px) 1fr;
-  gap: 16px;
-  align-items: center;
-  background:
-    radial-gradient(circle at 22% 50%, rgba(250, 204, 21, 0.14), rgba(76, 194, 255, 0.08) 52%, transparent 82%),
-    var(--mica-surface);
-  border: 1px solid var(--mica-border);
-  border-radius: 8px;
-  padding: 16px;
-  overflow: hidden;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gap);
+  margin-bottom: var(--space-gap);
 }
 
 @media (max-width: 780px) {
-  .w11-cosmic-stage {
+  .w11-factory-pipeline {
     grid-template-columns: 1fr;
   }
 }
 
-.w11-brain-rig {
-  --orbit-duration: 12s;
-  position: relative;
-  width: 256px;
-  height: 270px;
-  margin: 0 auto;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  user-select: none;
-}
-
-.w11-brain-rig.is-overclocked {
-  --orbit-duration: 2.6s;
-}
-
-.w11-cosmic-ring {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.w11-cosmic-ring--outer {
-  inset: 4px;
-  border: 1.5px dashed rgba(250, 204, 21, 0.65);
-  box-shadow: 0 0 28px rgba(250, 204, 21, 0.22);
-  animation: w11CosmicSpinReverse 22s linear infinite;
-}
-
-.w11-cosmic-ring--middle {
-  inset: 28px;
-  border: 1px solid rgba(76, 194, 255, 0.55);
-  box-shadow: inset 0 0 22px rgba(76, 194, 255, 0.25), 0 0 18px rgba(76, 194, 21, 0.2);
-  animation: w11CosmicPulse 2.8s ease-in-out infinite;
-}
-
-.w11-cosmic-ring--inner {
-  inset: 56px;
-  border: 1px dotted rgba(253, 224, 71, 0.7);
-  animation: w11CosmicSpin 9s linear infinite;
-}
-
-.w11-gold-sparks span {
-  position: absolute;
-  font-size: 13px;
-  color: #facc15;
-  text-shadow: 0 0 8px rgba(250, 204, 21, 0.9);
-  opacity: 0;
-  pointer-events: none;
-  animation: w11GoldSparkle 3.2s ease-in-out infinite;
-}
-
-.w11-gold-sparks span:nth-child(1) { top: 8%; left: 16%; animation-delay: 0s; }
-.w11-gold-sparks span:nth-child(2) { top: 12%; right: 14%; animation-delay: 0.4s; }
-.w11-gold-sparks span:nth-child(3) { top: 48%; left: 4%; animation-delay: 0.8s; }
-.w11-gold-sparks span:nth-child(4) { top: 46%; right: 4%; animation-delay: 1.2s; }
-.w11-gold-sparks span:nth-child(5) { bottom: 16%; left: 14%; animation-delay: 1.6s; }
-.w11-gold-sparks span:nth-child(6) { bottom: 14%; right: 16%; animation-delay: 2s; }
-.w11-gold-sparks span:nth-child(7) { top: 4%; left: 48%; animation-delay: 2.4s; }
-.w11-gold-sparks span:nth-child(8) { bottom: 6%; left: 48%; animation-delay: 2.8s; }
-
-.w11-orbit-track {
-  position: absolute;
-  inset: 0;
-  animation: w11CosmicSpin var(--orbit-duration) linear infinite;
-  pointer-events: none;
-}
-
-.w11-orbit-node {
-  --angle: calc((360deg / var(--total)) * var(--i));
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  transform: rotate(var(--angle)) translate(102px) rotate(calc(-1 * var(--angle)));
-  border-radius: 8px;
-  background: var(--mica-toolbar);
-  border: 1px solid rgba(250, 204, 21, 0.65);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 12px rgba(76, 194, 255, 0.35);
-  display: grid;
-  place-items: center;
-}
-
-.w11-orbit-glyph {
-  display: inline-block;
-  font-size: 16px;
-  animation: w11CosmicSpinReverse var(--orbit-duration) linear infinite;
-}
-
-.w11-brain-core {
-  position: relative;
-  z-index: 2;
+.w11-factory-step {
+  background: var(--mica-surface);
+  border: 1px solid var(--mica-border);
+  border-radius: var(--radius-panel);
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  animation: w11BrainLevitate 3.2s ease-in-out infinite;
+  gap: 4px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.w11-brain-halo {
-  position: absolute;
-  top: 12px;
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(250, 204, 21, 0.68) 0%, rgba(76, 194, 255, 0.24) 55%, transparent 76%);
-  filter: blur(8px);
-  z-index: -1;
+.w11-factory-step.is-turbo {
+  border-color: var(--win-blue);
+  background: var(--win-blue-tint);
 }
 
-.w11-brain-crown {
-  font-size: 20px;
-  margin-bottom: -6px;
-  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9));
-  animation: w11CrownFloat 2.2s ease-in-out infinite;
-}
-
-.w11-brain-emoji {
-  font-size: 62px;
-  line-height: 1;
-  filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.85));
-}
-
-.w11-puppet-rig {
+.w11-factory-step-head {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  margin-top: 2px;
-}
-
-.w11-puppet-crossbar {
-  width: 44px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #facc15, #4cc2ff, #facc15);
-  box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
-}
-
-.w11-puppet-strings {
-  display: flex;
-  gap: 12px;
-  height: 26px;
-}
-
-.w11-puppet-thread {
-  width: 1.5px;
-  height: 100%;
-  background: linear-gradient(180deg, #facc15, #4cc2ff);
-  transform-origin: top center;
-  animation: w11PuppetPull 1.6s ease-in-out infinite;
-}
-
-.w11-puppet-thread.is-left { transform: rotate(10deg); animation-delay: 0s; }
-.w11-puppet-thread.is-mid { animation-delay: 0.25s; }
-.w11-puppet-thread.is-right { transform: rotate(-10deg); animation-delay: 0.5s; }
-
-.w11-puppet-doll {
+  justify-content: space-between;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #facc15, #4cc2ff);
-  color: #0b1120;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-  animation: w11PuppetDance 1.6s ease-in-out infinite;
+  color: var(--text-3);
 }
 
-.w11-cosmic-manifesto {
+.w11-factory-step strong {
+  font-size: 13.5px;
+  color: var(--text-1);
+}
+
+.w11-factory-step p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.w11-factory-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-gap);
+  margin-bottom: var(--space-gap);
+}
+
+.w11-factory-pillars .w11-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
-.w11-cosmic-quote {
-  margin-bottom: 0;
-  border-left-color: #facc15;
-  font-size: 12.8px;
-  line-height: 1.55;
-}
-
-.w11-cosmic-pillars {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 8px;
-}
-
-.w11-pillar-card {
-  background: var(--mica-toolbar);
-  border-color: rgba(250, 204, 21, 0.25);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.w11-pillar-card:hover {
-  transform: translateY(-2px);
-  border-color: #facc15;
-}
-
-@keyframes w11CosmicSpin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes w11CosmicSpinReverse {
-  to { transform: rotate(-360deg); }
-}
-
-@keyframes w11CosmicPulse {
-  0%, 100% { transform: scale(0.95); opacity: 0.55; }
-  50% { transform: scale(1.05); opacity: 1; }
-}
-
-@keyframes w11BrainLevitate {
-  0%, 100% { transform: translateY(-4px) scale(1); }
-  50% { transform: translateY(5px) scale(1.04); }
-}
-
-@keyframes w11CrownFloat {
-  0%, 100% { transform: translateY(0) rotate(-4deg); }
-  50% { transform: translateY(-3px) rotate(4deg); }
-}
-
-@keyframes w11PuppetPull {
-  0%, 100% { transform: scaleY(0.88); }
-  50% { transform: scaleY(1.14); }
-}
-
-@keyframes w11PuppetDance {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(4px) rotate(3deg); }
-}
-
-@keyframes w11GoldSparkle {
-  0%, 100% { opacity: 0; transform: scale(0.6) translateY(0); }
-  50% { opacity: 1; transform: scale(1.25) translateY(-5px); }
+.w11-factory-pillars .w11-card p {
+  margin: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .w11-cosmic-ring,
-  .w11-gold-sparks span,
-  .w11-orbit-track,
-  .w11-orbit-glyph,
-  .w11-brain-core,
-  .w11-brain-crown,
-  .w11-puppet-thread,
-  .w11-puppet-doll {
-    animation: none !important;
+  .w11-factory-step {
+    transition: none;
   }
 }

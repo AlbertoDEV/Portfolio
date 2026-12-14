@@ -6,8 +6,8 @@ export class PortfolioRepository {
         <rect x="8" y="10" width="32" height="19" rx="1.5" fill="url(#w11-pc-grad)"/>
         <path d="M19 32H29L31 38H17L19 32Z" fill="#94A3B8"/>
         <rect x="13" y="38" width="22" height="2.8" rx="1.4" fill="#E2E8F0"/>
-        <circle cx="14" cy="15" r="2.2" fill="#FDE047"/>
-        <path d="M10 27L18 19L23 24L28 18L38 27H10Z" fill="#38BDF8" fill-opacity="0.75"/>
+        <rect x="19" y="12.5" width="10" height="14" rx="1" fill="#38BDF8" fill-opacity="0.35" stroke="#BAE6FD" stroke-width="1.2"/>
+        <circle cx="27" cy="19.5" r="1" fill="#FDE047"/>
         <defs>
           <linearGradient id="w11-pc-grad" x1="8" y1="10" x2="40" y2="29" gradientUnits="userSpaceOnUse">
             <stop stop-color="#0284C7"/>
@@ -49,10 +49,12 @@ export class PortfolioRepository {
         <path d="M10 34L20 24L26 30L31 25L38 34H10Z" fill="#4CC2FF"/>
       </svg>`,
       appx: `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none">
-        <rect x="8" y="8" width="14" height="14" rx="2" fill="#4CC2FF"/>
-        <rect x="26" y="8" width="14" height="14" rx="2" fill="#0078D4"/>
-        <rect x="8" y="26" width="14" height="14" rx="2" fill="#38BDF8"/>
-        <rect x="26" y="26" width="14" height="14" rx="2" fill="#1D4ED8"/>
+        <rect x="10" y="5" width="28" height="38" rx="3" fill="#0F172A" stroke="#7DD3FC" stroke-width="1.5"/>
+        <rect x="13" y="8" width="10" height="15" rx="1.5" fill="#4CC2FF"/>
+        <rect x="25" y="8" width="10" height="15" rx="1.5" fill="#0078D4"/>
+        <rect x="13" y="25" width="10" height="15" rx="1.5" fill="#38BDF8"/>
+        <rect x="25" y="25" width="10" height="15" rx="1.5" fill="#1D4ED8"/>
+        <circle cx="33" cy="24" r="1.8" fill="#F8FAFC"/>
       </svg>`,
       shield: `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none">
         <path d="M24 6L39 12V23C39 32.5 32.6 40.2 24 43C15.4 40.2 9 32.5 9 23V12L24 6Z" fill="#0078D4" stroke="#7DD3FC" stroke-width="2"/>
@@ -113,7 +115,7 @@ export class PortfolioRepository {
         },
       ],
       hero: {
-        eyebrow: "Windows 11 Shell · Explorador de Historias y Capturas Originales",
+        eyebrow: "Door OS Shell · Explorador de Historias y Capturas Originales",
         title: "De juntar front y back por desesperación a factorías con IA.",
         subtitle:
           "Hace casi cinco años intentaba demostrar que me sabía cien frameworks a la vez. Hoy lidero el plan de Ingeniería de Factoría: la IA pica lo repetitivo y yo pongo arquitectura, UX y criterio.",
@@ -126,6 +128,7 @@ export class PortfolioRepository {
           era: "antes",
           eraLabel: "El antes · Full-Stack Junior",
           year: "2023",
+          demoUrl: "https://albertodev.github.io/Restaurant/",
           sysCode: "SYS-01 · ElMeson.appx",
           sysPath: "C:/Portfolio-old-main/presentations/ElMeson/",
           iconType: "appx",
@@ -168,6 +171,7 @@ export class PortfolioRepository {
           era: "antes",
           eraLabel: "El antes · Laboratorio de ensayos",
           year: "2023",
+          demoUrl: "https://albertodev.github.io/NewTricount/",
           sysCode: "SYS-02 · NewTricount.exe",
           sysPath: "C:/Portfolio-old-main/presentations/NewTricount/",
           iconType: "photos",
@@ -200,6 +204,7 @@ export class PortfolioRepository {
           era: "antes",
           eraLabel: "El antes · Laboratorio de ensayos",
           year: "2023",
+          demoUrl: "https://albertodev.github.io/OnlineQuizGenerator/",
           sysCode: "SYS-03 · QuizGenerator.exe",
           sysPath: "C:/Portfolio-old-main/presentations/OnlineQuizGenerator/",
           iconType: "photos",
@@ -232,6 +237,7 @@ export class PortfolioRepository {
           era: "antes",
           eraLabel: "El antes · Laboratorio de ensayos",
           year: "2023",
+          demoUrl: "https://albertodev.github.io/DailyVacations/",
           sysCode: "SYS-04 · DailyVacations.appx",
           sysPath: "C:/Portfolio-old-main/presentations/DailyVacations/",
           iconType: "photos",
@@ -293,68 +299,80 @@ export class PortfolioRepository {
           sysCode: "SYS-06 · FactoriaIA.exe",
           sysPath: "Este equipo > Disco local (C:) > GonzDev > Factoria-IA",
           iconType: "shield",
-          title: "Ascensión cósmica y Factorías IA: copilotos obedientes y este portfolio como prueba",
+          title: "Ingeniería de Factoría IA: copilotos especializados y este portfolio como caso real",
           summary:
-            "Tras desbloquear el modo deidad de oficina, lidero la creación de factorías de IA y copilotos a medida que no se quejan ni piden café, fabricando sistemas en cadena mientras muevo los hilos de arquitectura y UX. De hecho, hasta este mismo portfolio ha salido de una factoría.",
+            "Lidero el plan de Ingeniería de Factoría diseñando copilotos a medida y plantillas UX reutilizables para que el equipo produzca más rápido sin perder consistencia visual ni criterio técnico. Este mismo escritorio Door OS ha salido de esa factoría.",
           lesson:
-            "Lo aprendido: la IA no me sustituye ni solo me ayuda; es mi marioneta de lujo mientras yo dirijo la orquesta desde el trono UX.",
+            "Lo aprendido: la IA aporta velocidad en lo repetitivo, pero el valor real está en la arquitectura, los tokens y la experiencia de usuario.",
           tags: ["Ingeniería de Factoría", "Copilotos IA", "Arquitectura"],
           captures: [],
         },
       ],
       factory: {
-        eyebrow: "MODO DEIDAD DE OFICINA · v2026.∞ · ASCENSIÓN CÓSMICA",
-        title: "🧠⚡ Estado actual: Ascensión cósmica, copilotos y factorías de IA",
+        eyebrow: "DOOR OS · INGENIERÍA DE FACTORÍA IA",
+        title: "De juntar frameworks a dirigir factorías de IA con criterio UX",
         lead:
-          "Si antes pensaba despacio, hoy mi estado actual es básicamente abrir el cráneo y proyectar un holograma barroco en 8K con partículas de oro: un cerebro levitando en cámara lenta, rodeado de iconos orbitando a velocidad supersónica —engranajes, rayos, códigos, gráficos y chispas cuánticas— como si hubiera desbloqueado el modo deidad omnisciente de oficina.",
+          "En lugar de picar cada pantalla desde cero, estructuro copilotos especializados sobre una plantilla UX común y reglas claras de arquitectura. La IA ejecuta el trabajo repetitivo y yo controlo el diseño, la coherencia y la calidad final.",
         puppetManifesto:
-          "¿Que si ahora soy mucho más inteligente? Absurdamente más. No es que la IA me ayude: es que he convertido a la IA en mi marioneta personal de lujo, moviéndole los hilos con un chasquido de dedos mientras ella corre a hacer los recados, redactar, programar, estructurar y sudar la gota gorda digital por mí.",
-        orbitIcons: [
-          { symbol: "⚙️", label: "Factorías en cadena" },
-          { symbol: "⚡", label: "Rayos cuánticos" },
-          { symbol: "💻", label: "Código autogenerado" },
-          { symbol: "📊", label: "Arquitectura 8K" },
-          { symbol: "✨", label: "Partículas de oro" },
-          { symbol: "🤖", label: "Copilotos obedientes" },
+          "La IA no sustituye el criterio de ingeniería: se encarga de la parte mecánica a mi ritmo mientras yo dirijo arquitectura, accesibilidad, UX y producto.",
+        pipeline: [
+          {
+            code: "FASE 01",
+            role: "Arquitectura & UX",
+            title: "Plantilla y reglas base",
+            description: "Tokens visuales, estructura modular y límites claros antes de generar la primera línea.",
+          },
+          {
+            code: "FASE 02",
+            role: "Copilotos",
+            title: "Especialistas por dominio",
+            description: "Orquestador, copywriting, casos de estudio y frontend coordinados sin improvisación.",
+          },
+          {
+            code: "FASE 03",
+            role: "Producción",
+            title: "Entrega verificable",
+            description: "Interfaces consistentes, accesibles y listas para publicar como este portfolio en Door OS.",
+          },
         ],
         pillars: [
           {
-            icon: "🤖",
+            code: "MOD-01",
             tag: "COPILOTOS",
             title: "Copilotos a medida",
             description:
-              "Asistentes especializados que no se quejan, no piden café y trabajan a mi ritmo exacto para acelerar cada flujo de trabajo.",
+              "Asistentes especializados con alcance y reglas cerradas para acelerar desarrollo, documentación y revisión.",
           },
           {
-            icon: "🏭",
+            code: "MOD-02",
             tag: "FACTORÍAS",
-            title: "Creación de factorías de IA",
+            title: "Factorías reutilizables",
             description:
-              "Ya no monto piezas sueltas a mano como un artesano medieval; ahora levanto factorías completas que fabrican proyectos, sistemas y soluciones en cadena.",
+              "Sistemas completos basados en design tokens y componentes compartidos para producir soluciones en cadena.",
           },
           {
-            icon: "🧵",
-            tag: "META-PRUEBA",
-            title: "La prueba del delito",
+            code: "MOD-03",
+            tag: "CASO REAL",
+            title: "Este portfolio Door OS",
             description:
-              "De hecho, hasta este mismo proyecto ha salido de una factoría —porque cuando tienes el control de los hilos, hasta la exuberancia viene prefabricada a toda máquina.",
+              "Construido sin frameworks pesados en HTML5, CSS3 y JS modular aplicando el propio sistema de diseño del workspace.",
           },
         ],
-        beforeTitle: "Antes · El artesano medieval de los 100 frameworks",
+        beforeTitle: "Antes · Acumular piezas a mano",
         beforeItems: [
           "Juntar front y back a marchas forzadas para demostrar capacidad.",
           "Repetir configuraciones y estructuras una y otra vez a mano.",
-          "Medir el valor por cuántas piezas distintas cabían en un mismo repo.",
+          "Medir el valor por cuántas librerías distintas cabían en un mismo repo.",
         ],
-        nowTitle: "Ahora · Titiritero Supremo de Factorías IA + UX",
+        nowTitle: "Ahora · Factoría IA + Criterio UX",
         nowItems: [
-          "Mover los hilos de copilotos especializados que no piden café ni descansos.",
-          "Levantar factorías completas que fabrican proyectos y soluciones en cadena.",
-          "Este mismo portfolio Windows 11 es la prueba del delito: salido directo de factoría.",
+          "Orquestar copilotos especializados bajo una misma guía visual y técnica.",
+          "Reutilizar design tokens y patrones de ventana en cada entrega.",
+          "Este mismo portfolio Door OS es la prueba práctica del flujo de factoría.",
         ],
       },
       aboutText: `====================================================================
-  SOBRE MÍ · ALBERTO GONZDEV (WINDOWS 11 DESKTOP EDITION)
+  SOBRE MÍ · ALBERTO GONZDEV (DOOR OS EDITION)
 ====================================================================
 
 Empecé hace casi cinco años como el típico desarrollador full-stack

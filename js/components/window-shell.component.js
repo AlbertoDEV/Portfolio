@@ -1,8 +1,8 @@
-import { renderStoriesView } from "./views/stories.view.js";
-import { renderFactoryView } from "./views/factory.view.js";
-import { renderAboutView } from "./views/about.view.js";
-import { renderContactView } from "./views/contact.view.js";
-import { renderRecycleView } from "./views/recycle.view.js";
+import { renderStoriesView } from "./views/stories.view.js?v=9";
+import { renderFactoryView } from "./views/factory.view.js?v=9";
+import { renderAboutView } from "./views/about.view.js?v=9";
+import { renderContactView } from "./views/contact.view.js?v=9";
+import { renderRecycleView } from "./views/recycle.view.js?v=9";
 
 export class WindowShellComponent {
   constructor(hostEl, windowManager, repository) {
@@ -63,7 +63,7 @@ export class WindowShellComponent {
 
           <footer class="w11-statusbar">
             <span>${this.getStatusSummary(win.id, data)} | Alberto GonzDev</span>
-            <span>Windows 11 · Vanilla JS</span>
+            <span>Door OS · Vanilla JS</span>
           </footer>
         </article>
       `

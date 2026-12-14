@@ -51,7 +51,7 @@ export class StartMenuComponent {
           <span class="w11-avatar" aria-hidden="true">AG</span>
           <span>Alberto GonzDev</span>
         </div>
-        <span style="font-size:12px;color:var(--text-3);" title="Windows 11 Pro · Build 26100">⏻</span>
+        <span style="font-size:12px;color:var(--text-3);" title="Door OS Pro · Build 26100">⏻</span>
       </div>
     `;
 

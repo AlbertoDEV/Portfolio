@@ -80,6 +80,13 @@ export function renderStoriesView(container, data, windowManager, repository) {
                   <ul class="w11-tags">
                     ${s.tags.map((t) => `<li>${t}</li>`).join("")}
                   </ul>
+                  ${
+                    s.demoUrl
+                      ? `<div class="w11-btn-row" style="margin-top:10px;">
+                           <a class="w11-btn" href="${s.demoUrl}" target="_blank" rel="noopener noreferrer">Ver demo histórica ↗</a>
+                         </div>`
+                      : ""
+                  }
                 </div>
 
                 ${

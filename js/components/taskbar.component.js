@@ -23,15 +23,17 @@ export class TaskbarComponent {
           type="button"
           class="w11-tb-icon-btn"
           id="w11-start-trigger"
-          title="Inicio"
-          aria-label="Inicio"
+          title="Inicio · Door OS"
+          aria-label="Inicio · Door OS"
           aria-expanded="false"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="2" width="9.2" height="9.2" rx="1" fill="#0078D4"/>
-            <rect x="12.8" y="2" width="9.2" height="9.2" rx="1" fill="#28A8EA"/>
-            <rect x="2" y="12.8" width="9.2" height="9.2" rx="1" fill="#0067B8"/>
-            <rect x="12.8" y="12.8" width="9.2" height="9.2" rx="1" fill="#50E6FF"/>
+            <rect x="4" y="1.5" width="16" height="21" rx="1.8" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="1"/>
+            <rect x="5.5" y="3" width="5.8" height="8.2" rx="0.8" fill="#0078D4"/>
+            <rect x="12.7" y="3" width="5.8" height="8.2" rx="0.8" fill="#28A8EA"/>
+            <rect x="5.5" y="12.4" width="5.8" height="8.6" rx="0.8" fill="#0067B8"/>
+            <rect x="12.7" y="12.4" width="5.8" height="8.6" rx="0.8" fill="#50E6FF"/>
+            <circle cx="17.2" cy="12" r="1.15" fill="#F8FAFC"/>
           </svg>
         </button>
 
@@ -78,7 +80,7 @@ export class TaskbarComponent {
         </button>
       </div>
       <div style="font-size:11.5px;color:var(--text-3);display:flex;justify-content:space-between;">
-        <span>Alberto GonzDev · Windows 11</span>
+        <span>Alberto GonzDev · Door OS</span>
         <span>100% batería</span>
       </div>
     `;

@@ -1,11 +1,11 @@
-import { EventBusService } from "./core/event-bus.service.js";
-import { ThemeService } from "./core/theme.service.js";
-import { WindowManagerService } from "./core/window-manager.service.js";
-import { PortfolioRepository } from "./data/portfolio.repository.js";
-import { DesktopComponent } from "./components/desktop.component.js";
-import { WindowShellComponent } from "./components/window-shell.component.js";
-import { StartMenuComponent } from "./components/start-menu.component.js";
-import { TaskbarComponent } from "./components/taskbar.component.js";
+import { EventBusService } from "./core/event-bus.service.js?v=9";
+import { ThemeService } from "./core/theme.service.js?v=9";
+import { WindowManagerService } from "./core/window-manager.service.js?v=9";
+import { PortfolioRepository } from "./data/portfolio.repository.js?v=9";
+import { DesktopComponent } from "./components/desktop.component.js?v=9";
+import { WindowShellComponent } from "./components/window-shell.component.js?v=9";
+import { StartMenuComponent } from "./components/start-menu.component.js?v=9";
+import { TaskbarComponent } from "./components/taskbar.component.js?v=9";
 
 class AppModule {
   constructor() {

@@ -203,6 +203,11 @@ export class DesktopComponent {
           <path d="M-110,-220 C80,-350 370,-230 390,-10 C410,210 150,350 -50,250 C-250,150 -300,-90 -110,-220 Z" fill="url(#w11-ribbon-2)" opacity="0.82"/>
           <path d="M-320,70 C-240,-140 40,-250 220,-120 C400,10 310,280 90,320 C-130,360 -400,280 -320,70 Z" fill="url(#w11-ribbon-3)" opacity="0.72"/>
           <path d="M-90,-110 C40,-210 240,-130 230,30 C220,190 20,230 -100,120 C-220,10 -220,-10 -90,-110 Z" fill="#e0f2fe" opacity="0.18"/>
+          <g opacity="0.22">
+            <rect x="-56" y="-88" width="112" height="176" rx="6" fill="none" stroke="#bae6fd" stroke-width="3"/>
+            <path d="M-46,-78 L36,-64 L36,68 L-46,78 Z" fill="#7dd3fc" opacity="0.28"/>
+            <circle cx="24" cy="4" r="4" fill="#e0f2fe"/>
+          </g>
         </g>
       </svg>
     `;
