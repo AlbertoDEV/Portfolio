@@ -1,11 +1,13 @@
-import { EventBusService } from "./core/event-bus.service.js?v=13";
-import { ThemeService } from "./core/theme.service.js?v=13";
-import { WindowManagerService } from "./core/window-manager.service.js?v=13";
-import { PortfolioRepository } from "./data/portfolio.repository.js?v=13";
-import { DesktopComponent } from "./components/desktop.component.js?v=13";
-import { WindowShellComponent } from "./components/window-shell.component.js?v=13";
-import { StartMenuComponent } from "./components/start-menu.component.js?v=13";
-import { TaskbarComponent } from "./components/taskbar.component.js?v=13";
+import { EventBusService } from "./core/event-bus.service.js?v=15";
+import { ThemeService } from "./core/theme.service.js?v=15";
+import { WindowManagerService } from "./core/window-manager.service.js?v=15";
+import { PortfolioRepository } from "./data/portfolio.repository.js?v=15";
+import { DesktopComponent } from "./components/desktop.component.js?v=15";
+import { WindowShellComponent } from "./components/window-shell.component.js?v=15";
+import { StartMenuComponent } from "./components/start-menu.component.js?v=15";
+import { TaskbarComponent } from "./components/taskbar.component.js?v=15";
+import { BootLoginComponent } from "./components/boot-login.component.js?v=17";
+import { UnoAssistantComponent } from "./components/uno-assistant.component.js?v=17";
 
 class AppModule {
   constructor() {
@@ -62,6 +64,13 @@ class AppModule {
       this.repository
     );
 
+    const unoAssistant = new UnoAssistantComponent(
+      document.getElementById("win11-uno-clippy"),
+      this.windowManager
+    );
+
+    const bootLogin = new BootLoginComponent(document.getElementById("win11-boot-overlay"));
+
     const initialState = this.windowManager.getState();
     desktop.render(data.apps);
     windowShell.mountAll(data, initialState);
@@ -71,6 +80,10 @@ class AppModule {
     this.eventBus.on("windows:changed", (state) => {
       windowShell.sync(state);
       taskbar.updateApps(state);
+    });
+
+    bootLogin.start(() => {
+      unoAssistant.showPrompt();
     });
   }
 }

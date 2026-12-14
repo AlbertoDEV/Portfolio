@@ -1554,3 +1554,264 @@
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Door OS · Pantalla de carga, Login automático y Asistente UNO (Clippy)
+   ========================================================================== */
+.w11-boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 35%, #0b2452 0%, #040d21 62%, #020611 100%);
+  color: #ffffff;
+  transition: opacity 0.22s ease;
+}
+
+.w11-boot-overlay[hidden],
+.w11-boot-card[hidden],
+.w11-login-card[hidden],
+.w11-uno-clippy[hidden] {
+  display: none !important;
+}
+
+.w11-boot-overlay.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.w11-boot-card,
+.w11-login-card {
+  width: min(360px, 100%);
+  padding: 28px 24px;
+  border-radius: var(--radius-panel);
+  background: rgba(25, 25, 25, 0.86);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.w11-boot-title,
+.w11-login-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.w11-boot-sub,
+.w11-login-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.w11-boot-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.w11-boot-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #0078d4, #4cc2ff);
+  transition: width 0.08s linear;
+}
+
+.w11-boot-pct {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #7dd3fc;
+}
+
+.w11-boot-skip {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.w11-login-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0078d4, #4cc2ff);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(76, 194, 255, 0.35);
+}
+
+.w11-login-fields {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0;
+  text-align: left;
+}
+
+.w11-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.w11-login-field input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* UNO flotante estilo Clippy */
+.w11-uno-clippy {
+  position: fixed;
+  right: 18px;
+  bottom: calc(var(--taskbar-h) + 14px);
+  z-index: 620;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: min(370px, calc(100vw - 24px));
+  transition: right 0.35s ease, bottom 0.35s ease, transform 0.35s ease;
+}
+
+.w11-uno-clippy.is-pos-stories {
+  right: 28px;
+  bottom: calc(var(--taskbar-h) + 28px);
+}
+
+.w11-uno-clippy.is-pos-factory {
+  right: 54px;
+  bottom: calc(var(--taskbar-h) + 64px);
+}
+
+.w11-uno-clippy.is-pos-about {
+  right: 88px;
+  bottom: calc(var(--taskbar-h) + 96px);
+}
+
+.w11-uno-clippy.is-pos-contact {
+  right: 120px;
+  bottom: calc(var(--taskbar-h) + 124px);
+}
+
+.w11-uno-clippy.is-pos-recycle {
+  right: 148px;
+  bottom: calc(var(--taskbar-h) + 148px);
+}
+
+.w11-uno-bubble {
+  position: relative;
+  padding: 12px 14px;
+  background: var(--flyout-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--win-blue);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.w11-uno-bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--win-blue);
+}
+
+.w11-uno-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text-1);
+}
+
+.w11-uno-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.w11-uno-avatar {
+  flex-shrink: 0;
+  padding: 6px;
+  border-radius: var(--radius-panel);
+  background: var(--flyout-bg);
+  border: 1px solid var(--mica-border);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.w11-uno-recall-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--flyout-bg);
+  border: 1px solid var(--mica-border);
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.w11-uno-recall-btn:hover {
+  border-color: var(--win-blue);
+  background: var(--mica-surface-hover);
+}
+
+@media (max-width: 780px) {
+  .w11-uno-clippy,
+  .w11-uno-clippy.is-pos-stories,
+  .w11-uno-clippy.is-pos-factory,
+  .w11-uno-clippy.is-pos-about,
+  .w11-uno-clippy.is-pos-contact,
+  .w11-uno-clippy.is-pos-recycle {
+    right: 12px;
+    bottom: calc(var(--taskbar-h) + 10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w11-pixel-actor--bob,
+  .w11-pixel-actor--patrol,
+  .w11-pixel-actor--spin,
+  .w11-pixel-actor--hop,
+  .w11-pixel-actor--shake,
+  .w11-pixel-thread,
+  .w11-pixel-cursor {
+    animation: none !important;
+  }
+
+  .w11-boot-overlay,
+  .w11-boot-fill,
+  .w11-uno-clippy {
+    transition: none;
+  }
+}
