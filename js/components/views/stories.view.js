@@ -1,3 +1,5 @@
+import { PIXEL_SPRITES } from "../../core/pixel-sprites.js?v=10";
+
 export function renderStoriesView(container, data, windowManager, repository) {
   let activeFilter = "all";
   const selectedCaptureIdx = new Map();
@@ -35,6 +37,24 @@ export function renderStoriesView(container, data, windowManager, repository) {
           <button type="button" class="w11-btn" data-open-id="${data.hero.secondaryCta.targetAppId}">
             ${data.hero.secondaryCta.label}
           </button>
+        </div>
+      </div>
+
+      <div class="w11-pixel-dock" aria-label="Mascota del explorador">
+        <div class="w11-pixel-dock-track">
+          <div class="w11-pixel-actor w11-pixel-actor--patrol">
+            ${PIXEL_SPRITES.octopus(42)}
+            <span class="w11-pixel-tag">Claudito</span>
+          </div>
+        </div>
+        <div class="w11-pixel-bubble">
+          <strong>Claudito (Pulpo-Code):</strong> ${
+            activeFilter === "antes"
+              ? "Patrullando el archivo de 2023: cuando juntábamos front y back a pulso."
+              : activeFilter === "ahora"
+                ? "Modo Door OS activo: menos frameworks sueltos, más arquitectura y UX."
+                : "Recorriendo las 6 historias del disco C:. Haz clic en cualquier captura para ampliarla."
+          }<span class="w11-pixel-cursor" aria-hidden="true"></span>
         </div>
       </div>
 
