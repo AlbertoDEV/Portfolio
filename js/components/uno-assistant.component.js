@@ -1,4 +1,4 @@
-import { PIXEL_SPRITES } from "../core/pixel-sprites.js?v=19";
+import { PIXEL_SPRITES } from "../core/pixel-sprites.js?v=20";
 
 const TOUR_STOPS = [
   {
@@ -114,7 +114,7 @@ export class UnoAssistantComponent {
     // Force layout before animating cursor glide
     void this.cursorEl.offsetWidth;
 
-    this.cursorEl.style.transition = "left 1.15s cubic-bezier(0.22, 1, 0.36, 1), top 1.15s cubic-bezier(0.22, 1, 0.36, 1)";
+    this.cursorEl.style.transition = "left 1.85s cubic-bezier(0.22, 1, 0.36, 1), top 1.85s cubic-bezier(0.22, 1, 0.36, 1)";
     this.cursorEl.style.left = `${endX}px`;
     this.cursorEl.style.top = `${endY}px`;
 
@@ -132,8 +132,8 @@ export class UnoAssistantComponent {
         if (this.cursorEl) this.cursorEl.hidden = true;
         if (this.lockEl) this.lockEl.hidden = true;
         this.isAnimating = false;
-      }, 360);
-    }, 1200);
+      }, 520);
+    }, 1900);
   }
 
   dismiss() {

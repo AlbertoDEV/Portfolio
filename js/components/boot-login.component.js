@@ -78,7 +78,7 @@ export class BootLoginComponent {
     const statusEl = this.hostEl.querySelector("#w11-boot-status");
 
     let pct = 0;
-    const stepMs = 90;
+    const stepMs = 140;
     const bootInterval = setInterval(() => {
       pct = Math.min(100, pct + 2);
       if (fillEl) fillEl.style.width = `${pct}%`;
@@ -92,7 +92,7 @@ export class BootLoginComponent {
         clearInterval(bootInterval);
         const nextTimer = setTimeout(() => {
           this.showLoginStage("Invitado", "••••••••", finish, false);
-        }, 550);
+        }, 900);
         this.timers.push(nextTimer);
       }
     }, stepMs);
@@ -133,17 +133,17 @@ export class BootLoginComponent {
               if (pIdx >= targetPass.length) {
                 clearInterval(passTimer);
                 if (loginStatus) loginStatus.textContent = "Acceso concedido. Pase y vea, Invitado (presupuesto aparte).";
-                const enterTimer = setTimeout(finish, 1150);
+                const enterTimer = setTimeout(finish, 1800);
                 this.timers.push(enterTimer);
               }
-            }, 95);
+            }, 140);
             this.timers.push(passTimer);
-          }, 250);
+          }, 450);
           this.timers.push(pauseBeforePass);
         }
-      }, 125);
+      }, 185);
       this.timers.push(userTimer);
-    }, 450);
+    }, 750);
     this.timers.push(startTypingTimer);
   }
 

@@ -1,13 +1,13 @@
-import { EventBusService } from "./core/event-bus.service.js?v=18";
-import { ThemeService } from "./core/theme.service.js?v=18";
-import { WindowManagerService } from "./core/window-manager.service.js?v=18";
-import { PortfolioRepository } from "./data/portfolio.repository.js?v=18";
-import { DesktopComponent } from "./components/desktop.component.js?v=18";
-import { WindowShellComponent } from "./components/window-shell.component.js?v=18";
-import { StartMenuComponent } from "./components/start-menu.component.js?v=18";
-import { TaskbarComponent } from "./components/taskbar.component.js?v=18";
-import { BootLoginComponent } from "./components/boot-login.component.js?v=19";
-import { UnoAssistantComponent } from "./components/uno-assistant.component.js?v=19";
+import { EventBusService } from "./core/event-bus.service.js?v=20";
+import { ThemeService } from "./core/theme.service.js?v=20";
+import { WindowManagerService } from "./core/window-manager.service.js?v=20";
+import { PortfolioRepository } from "./data/portfolio.repository.js?v=20";
+import { DesktopComponent } from "./components/desktop.component.js?v=20";
+import { WindowShellComponent } from "./components/window-shell.component.js?v=20";
+import { StartMenuComponent } from "./components/start-menu.component.js?v=20";
+import { TaskbarComponent } from "./components/taskbar.component.js?v=20";
+import { BootLoginComponent } from "./components/boot-login.component.js?v=20";
+import { UnoAssistantComponent } from "./components/uno-assistant.component.js?v=20";
 
 class AppModule {
   constructor() {
@@ -21,13 +21,13 @@ class AppModule {
     const data = this.repository.getData();
     const initialTheme = this.themeService.init();
 
-    data.apps.forEach((app, idx) => {
+    data.apps.forEach((app) => {
       this.windowManager.register(app.id, {
         title: app.title,
         shortLabel: app.shortLabel,
         path: app.path,
         iconType: app.iconType,
-        isOpen: idx === 0,
+        isOpen: false,
         x: app.x,
         y: app.y,
       });
