@@ -1,13 +1,13 @@
-import { EventBusService } from "./core/event-bus.service.js?v=20";
-import { ThemeService } from "./core/theme.service.js?v=20";
-import { WindowManagerService } from "./core/window-manager.service.js?v=20";
-import { PortfolioRepository } from "./data/portfolio.repository.js?v=20";
-import { DesktopComponent } from "./components/desktop.component.js?v=20";
-import { WindowShellComponent } from "./components/window-shell.component.js?v=20";
-import { StartMenuComponent } from "./components/start-menu.component.js?v=20";
-import { TaskbarComponent } from "./components/taskbar.component.js?v=20";
-import { BootLoginComponent } from "./components/boot-login.component.js?v=20";
-import { UnoAssistantComponent } from "./components/uno-assistant.component.js?v=20";
+import { EventBusService } from "./core/event-bus.service.js?v=21";
+import { ThemeService } from "./core/theme.service.js?v=21";
+import { WindowManagerService } from "./core/window-manager.service.js?v=21";
+import { PortfolioRepository } from "./data/portfolio.repository.js?v=21";
+import { DesktopComponent } from "./components/desktop.component.js?v=21";
+import { WindowShellComponent } from "./components/window-shell.component.js?v=21";
+import { StartMenuComponent } from "./components/start-menu.component.js?v=21";
+import { TaskbarComponent } from "./components/taskbar.component.js?v=21";
+import { BootLoginComponent } from "./components/boot-login.component.js?v=21";
+import { UnoAssistantComponent } from "./components/uno-assistant.component.js?v=21";
 
 class AppModule {
   constructor() {

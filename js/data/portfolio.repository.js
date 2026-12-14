@@ -371,9 +371,9 @@ export class PortfolioRepository {
           "Este mismo portfolio Door OS es la prueba práctica del flujo de factoría.",
         ],
       },
-      aboutText: `====================================================================
-  SOBRE MÍ · ALBERTO GONZDEV (DOOR OS EDITION)
-====================================================================
+      aboutText: `==========================================
+  SOBRE MÍ · ALBERTO GONZDEV (DOOR OS)
+==========================================
 
 Empecé hace casi cinco años como el típico desarrollador full-stack
 junior al que el mercado parecía exigirle dominar cientos de

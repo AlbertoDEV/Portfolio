@@ -1,4 +1,4 @@
-import { PIXEL_SPRITES } from "../core/pixel-sprites.js?v=20";
+import { PIXEL_SPRITES } from "../core/pixel-sprites.js?v=21";
 
 const TOUR_STOPS = [
   {
@@ -138,6 +138,7 @@ export class UnoAssistantComponent {
 
   dismiss() {
     this.mode = "minimized";
+    document.body.classList.remove("is-uno-tour");
     if (this.lockEl) this.lockEl.hidden = true;
     if (this.cursorEl) this.cursorEl.hidden = true;
     this.isAnimating = false;
@@ -162,6 +163,7 @@ export class UnoAssistantComponent {
     }
 
     if (this.mode === "prompt") {
+      document.body.classList.add("is-uno-tour");
       this.hostEl.classList.add("is-pos-corner");
       this.hostEl.innerHTML = `
         <div class="w11-uno-bubble" role="dialog" aria-label="Asistente UNO de Door OS">
@@ -188,6 +190,7 @@ export class UnoAssistantComponent {
 
     const stop = TOUR_STOPS[this.stepIndex];
     const isLast = this.stepIndex === TOUR_STOPS.length - 1;
+    document.body.classList.add("is-uno-tour");
     this.hostEl.classList.add("is-fairy", stop.posClass);
     if (stop.flipped) this.hostEl.classList.add("is-flipped");
 

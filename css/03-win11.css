@@ -328,6 +328,9 @@
   border-radius: 6px;
   padding: 16px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 /* Content Cards inside Windows */
@@ -502,7 +505,7 @@
   border: 1px solid var(--mica-border);
   border-radius: 8px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
-  z-index: 400;
+  z-index: 700;
   overflow: hidden;
 }
 
@@ -634,7 +637,7 @@
   border: 1px solid var(--mica-border);
   border-radius: 8px;
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
-  z-index: 410;
+  z-index: 700;
 }
 
 .w11-qs-grid {
@@ -854,16 +857,49 @@
 @media (max-width: 760px) {
   .w11-tb-left,
   .w11-search-pill,
-  .w11-sidebar {
+  .w11-sidebar,
+  .w11-tray-btn[title*="Idioma"] {
     display: none;
+  }
+  .win11-taskbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    gap: 4px;
+    overflow: hidden;
+  }
+  .w11-tb-center {
+    gap: 2px;
+    min-width: 0;
+  }
+  .w11-tb-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .w11-tb-right {
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .w11-clock-btn {
+    font-size: 10.5px;
+    padding: 2px 4px;
   }
   .w11-window-split {
     grid-template-columns: 1fr;
   }
   .w11-window {
+    min-width: 0;
     transform: translate3d(4px, 4px, 0px) !important;
     width: calc(100% - 8px) !important;
     height: calc(100% - 8px) !important;
+  }
+  .w11-content {
+    padding: 12px;
+    overflow-x: hidden;
+  }
+  body.is-uno-tour .w11-content {
+    padding-bottom: 168px;
   }
 }
 
@@ -932,6 +968,13 @@
   font-size: 15px;
   font-weight: 600;
   color: var(--text-1);
+}
+
+.w11-story-title-group,
+.w11-story-copy,
+.w11-capture-stage {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .w11-story-ref-path {
@@ -1879,10 +1922,27 @@
   .w11-uno-clippy.is-pos-about,
   .w11-uno-clippy.is-pos-contact,
   .w11-uno-clippy.is-pos-recycle {
-    right: 12px;
-    left: auto;
+    right: 10px;
+    left: 10px;
     top: auto;
-    bottom: calc(var(--taskbar-h) + 10px);
+    bottom: calc(var(--taskbar-h) + 32px);
+    max-width: none;
+    justify-content: flex-end;
+  }
+
+  .w11-uno-clippy.is-minimized {
+    left: auto;
+    right: 10px;
+    bottom: calc(var(--taskbar-h) + 32px);
+  }
+
+  .w11-uno-clippy .w11-uno-avatar svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .w11-uno-bubble {
+    padding: 10px 12px;
   }
 }
 
