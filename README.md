@@ -1,4 +1,4 @@
-# Door OS Desktop Portfolio · Alberto GonzDev (`v0.4.0`)
+# Door OS Desktop Portfolio · Alberto GonzDev (`v0.5.0`)
 
 Réplica interactiva de escritorio **Door OS** (inspirado en Windows 11 23H2/24H2) en **HTML5, CSS3 y JavaScript puro modular**, con plantilla UX en `../ux-template/`.
 

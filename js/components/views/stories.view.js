@@ -1,4 +1,4 @@
-import { PIXEL_SPRITES } from "../../core/pixel-sprites.js?v=10";
+import { PIXEL_SPRITES } from "../../core/pixel-sprites.js?v=12";
 
 export function renderStoriesView(container, data, windowManager, repository) {
   let activeFilter = "all";
@@ -43,17 +43,17 @@ export function renderStoriesView(container, data, windowManager, repository) {
       <div class="w11-pixel-dock" aria-label="Mascota del explorador">
         <div class="w11-pixel-dock-track">
           <div class="w11-pixel-actor w11-pixel-actor--patrol">
-            ${PIXEL_SPRITES.octopus(42)}
-            <span class="w11-pixel-tag">Claudito</span>
+            ${activeFilter === "ahora" ? PIXEL_SPRITES.unoGoat(44) : PIXEL_SPRITES.octopus(42)}
+            <span class="w11-pixel-tag">${activeFilter === "ahora" ? "UNO" : "Claudito"}</span>
           </div>
         </div>
         <div class="w11-pixel-bubble">
-          <strong>Claudito (Pulpo-Code):</strong> ${
+          ${
             activeFilter === "antes"
-              ? "Patrullando el archivo de 2023: cuando juntábamos front y back a pulso."
+              ? "<strong>Claudito (Pulpo-Code):</strong> Patrullando el archivo de 2023: cuando juntábamos front y back a pulso."
               : activeFilter === "ahora"
-                ? "Modo Door OS activo: menos frameworks sueltos, más arquitectura y UX."
-                : "Recorriendo las 6 historias del disco C:. Haz clic en cualquier captura para ampliarla."
+                ? "<strong>UNO (El que gobierna bajo mis órdenes):</strong> Aquí tomamos las riendas: menos frameworks sueltos, más arquitectura, UX y modelos IA a nuestras órdenes."
+                : "<strong>Claudito (Pulpo-Code):</strong> Recorriendo las 6 historias de Door OS bajo la mirada de UNO. Haz clic en cualquier captura para ampliarla."
           }<span class="w11-pixel-cursor" aria-hidden="true"></span>
         </div>
       </div>

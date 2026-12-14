@@ -75,6 +75,57 @@ export const PIXEL_SPRITES = {
       <rect x="9" y="13" width="2" height="2" fill="#EF4444"/>
     </svg>`,
 
+  // UNO: Cabra/carnero estilo Aries ("El que gobierna bajo mis órdenes")
+  unoGoat: (size = 58) => `
+    <svg class="w11-px-svg" width="${size}" height="${size}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+      <!-- Grandes cuernos en espiral estilo Aries -->
+      <rect x="4" y="2" width="4" height="2" fill="#D97706"/>
+      <rect x="2" y="3" width="3" height="2" fill="#F59E0B"/>
+      <rect x="1" y="5" width="2" height="4" fill="#F59E0B"/>
+      <rect x="2" y="9" width="3" height="2" fill="#FBBF24"/>
+      <rect x="4" y="7" width="2" height="2" fill="#B45309"/>
+      <rect x="7" y="3" width="2" height="2" fill="#B45309"/>
+
+      <rect x="16" y="2" width="4" height="2" fill="#D97706"/>
+      <rect x="19" y="3" width="3" height="2" fill="#F59E0B"/>
+      <rect x="21" y="5" width="2" height="4" fill="#F59E0B"/>
+      <rect x="19" y="9" width="3" height="2" fill="#FBBF24"/>
+      <rect x="18" y="7" width="2" height="2" fill="#B45309"/>
+      <rect x="15" y="3" width="2" height="2" fill="#B45309"/>
+
+      <!-- Orejas laterales de cabra -->
+      <rect x="4" y="6" width="2" height="2" fill="#CBD5E1"/>
+      <rect x="18" y="6" width="2" height="2" fill="#CBD5E1"/>
+
+      <!-- Frente ancha y cara alargada de cabra -->
+      <rect x="7" y="4" width="10" height="3" fill="#F8FAFC"/>
+      <rect x="6" y="6" width="12" height="4" fill="#F8FAFC"/>
+      <rect x="8" y="10" width="8" height="3" fill="#E2E8F0"/>
+      <!-- Franja frontal sutil -->
+      <rect x="11" y="4" width="2" height="4" fill="#E2E8F0"/>
+
+      <!-- Ojos de cabra -->
+      <rect x="7" y="7" width="3" height="2" fill="#FFFFFF"/>
+      <rect x="14" y="7" width="3" height="2" fill="#FFFFFF"/>
+      <rect x="8" y="7" width="2" height="1" fill="#0F172A"/>
+      <rect x="14" y="7" width="2" height="1" fill="#0F172A"/>
+
+      <!-- Hocico estrecho y fosas nasales -->
+      <rect x="9" y="12" width="6" height="2" fill="#CBD5E1"/>
+      <rect x="10" y="12" width="1" height="1" fill="#475569"/>
+      <rect x="13" y="12" width="1" height="1" fill="#475569"/>
+
+      <!-- Barba puntiaguda característica de cabra -->
+      <rect x="10" y="14" width="4" height="2" fill="#E2E8F0"/>
+      <rect x="11" y="16" width="2" height="2" fill="#CBD5E1"/>
+
+      <!-- Cruceta de titiritero bajo UNO -->
+      <rect x="5" y="19" width="14" height="1" fill="#4CC2FF"/>
+      <rect x="7" y="20" width="1" height="3" fill="#7DD3FC"/>
+      <rect x="12" y="20" width="1" height="3" fill="#7DD3FC"/>
+      <rect x="16" y="20" width="1" height="3" fill="#7DD3FC"/>
+    </svg>`,
+
   // Cerebro Director 2D pixelado (recuperando el guiño clásico)
   brain: (size = 48) => `
     <svg class="w11-px-svg" width="${size}" height="${size}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">

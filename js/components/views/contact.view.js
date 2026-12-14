@@ -1,4 +1,4 @@
-import { PIXEL_SPRITES } from "../../core/pixel-sprites.js?v=10";
+import { PIXEL_SPRITES } from "../../core/pixel-sprites.js?v=12";
 
 export function renderContactView(container, contactData) {
   const isUrl = contactData.linkedinUrl.startsWith("http");

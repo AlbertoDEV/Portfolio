@@ -1,8 +1,8 @@
-import { renderStoriesView } from "./views/stories.view.js?v=10";
-import { renderFactoryView } from "./views/factory.view.js?v=10";
-import { renderAboutView } from "./views/about.view.js?v=10";
-import { renderContactView } from "./views/contact.view.js?v=10";
-import { renderRecycleView } from "./views/recycle.view.js?v=10";
+import { renderStoriesView } from "./views/stories.view.js?v=12";
+import { renderFactoryView } from "./views/factory.view.js?v=12";
+import { renderAboutView } from "./views/about.view.js?v=12";
+import { renderContactView } from "./views/contact.view.js?v=12";
+import { renderRecycleView } from "./views/recycle.view.js?v=12";
 
 export class WindowShellComponent {
   constructor(hostEl, windowManager, repository) {

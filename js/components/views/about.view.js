@@ -1,4 +1,4 @@
-import { PIXEL_SPRITES } from "../../core/pixel-sprites.js?v=10";
+import { PIXEL_SPRITES } from "../../core/pixel-sprites.js?v=12";
 
 export function renderAboutView(container, aboutText) {
   container.innerHTML = `

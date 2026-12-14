@@ -299,22 +299,22 @@ export class PortfolioRepository {
           sysCode: "SYS-06 · FactoriaIA.exe",
           sysPath: "Este equipo > Disco local (C:) > GonzDev > Factoria-IA",
           iconType: "shield",
-          title: "Ingeniería de Factoría IA: copilotos especializados y este portfolio como caso real",
+          title: "Ingeniería de Factoría IA: UNO moviendo los hilos de los copilotos",
           summary:
-            "Lidero el plan de Ingeniería de Factoría diseñando copilotos a medida y plantillas UX reutilizables para que el equipo produzca más rápido sin perder consistencia visual ni criterio técnico. Este mismo escritorio Door OS ha salido de esa factoría.",
+            "Lidero el plan de Ingeniería de Factoría con UNO —el que gobierna bajo mis órdenes— al mando de copilotos especializados que trabajan como marionetas sobre plantillas UX reutilizables. Este mismo escritorio Door OS ha salido de esa factoría.",
           lesson:
-            "Lo aprendido: la IA aporta velocidad en lo repetitivo, pero el valor real está en la arquitectura, los tokens y la experiencia de usuario.",
+            "Lo aprendido: los modelos de IA son las marionetas que ejecutan en cadena; UNO pone el rumbo, la arquitectura y el criterio de experiencia de usuario.",
           tags: ["Ingeniería de Factoría", "Copilotos IA", "Arquitectura"],
           captures: [],
         },
       ],
       factory: {
         eyebrow: "DOOR OS · INGENIERÍA DE FACTORÍA IA",
-        title: "De juntar frameworks a dirigir factorías de IA con criterio UX",
+        title: "De juntar frameworks a que UNO mueva los hilos de la IA con criterio UX",
         lead:
-          "En lugar de picar cada pantalla desde cero, estructuro copilotos especializados sobre una plantilla UX común y reglas claras de arquitectura. La IA ejecuta el trabajo repetitivo y yo controlo el diseño, la coherencia y la calidad final.",
+          "En lugar de picar cada pantalla desde cero, UNO —el que gobierna bajo mis órdenes— dirige a los modelos de IA como sus marionetas sobre una plantilla UX común y reglas claras de arquitectura. Ellos ejecutan lo mecánico y yo controlo el diseño, la coherencia y la calidad final.",
         puppetManifesto:
-          "La IA no sustituye el criterio de ingeniería: se encarga de la parte mecánica a mi ritmo mientras yo dirijo arquitectura, accesibilidad, UX y producto.",
+          "La IA no sustituye el criterio de ingeniería: UNO mueve los hilos para que cada modelo haga su parte a nuestro ritmo mientras yo dirijo arquitectura, accesibilidad, UX y producto.",
         pipeline: [
           {
             code: "FASE 01",
@@ -364,9 +364,9 @@ export class PortfolioRepository {
           "Repetir configuraciones y estructuras una y otra vez a mano.",
           "Medir el valor por cuántas librerías distintas cabían en un mismo repo.",
         ],
-        nowTitle: "Ahora · Factoría IA + Criterio UX",
+        nowTitle: "Ahora · UNO al mando de Factoría IA + UX",
         nowItems: [
-          "Orquestar copilotos especializados bajo una misma guía visual y técnica.",
+          "Mover los hilos de copilotos especializados bajo una misma guía visual y técnica.",
           "Reutilizar design tokens y patrones de ventana en cada entrega.",
           "Este mismo portfolio Door OS es la prueba práctica del flujo de factoría.",
         ],
