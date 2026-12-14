@@ -126,6 +126,12 @@ export class DesktopComponent {
         this.hideContextMenu();
       }
     });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !this.contextMenuEl.hidden) {
+        this.hideContextMenu();
+      }
+    });
   }
 
   showContextMenu(x, y, apps) {

@@ -62,7 +62,7 @@ export class WindowShellComponent {
           </div>
 
           <footer class="w11-statusbar">
-            <span>4 elementos | Alberto GonzDev</span>
+            <span>${this.getStatusSummary(win.id, data)} | Alberto GonzDev</span>
             <span>Windows 11 · Vanilla JS</span>
           </footer>
         </article>
@@ -85,6 +85,15 @@ export class WindowShellComponent {
 
     this.bindEvents();
     this.sync(state);
+  }
+
+  getStatusSummary(winId, data) {
+    if (winId === "stories") return `${(data.stories || []).length} proyectos`;
+    if (winId === "factory") return `${(data.factory?.pillars || []).length} pilares · Factoría IA`;
+    if (winId === "about") return "Bloc de notas · UTF-8";
+    if (winId === "contact") return "Microsoft Edge · LinkedIn";
+    if (winId === "recycle") return `${(data.recycleBin?.items || []).length} elementos`;
+    return `${(data.apps || []).length} elementos`;
   }
 
   sync(state) {

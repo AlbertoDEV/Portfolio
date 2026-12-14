@@ -48,7 +48,7 @@ export class TaskbarComponent {
 
       <div class="w11-tb-right">
         <span class="w11-tray-btn" title="Idioma del teclado: Español (España)">ESP</span>
-        <button type="button" class="w11-tray-btn" id="w11-qs-trigger" title="Red, volumen y tema">
+        <button type="button" class="w11-tray-btn" id="w11-qs-trigger" title="Red, volumen y tema" aria-label="Configuración rápida: red, volumen y tema" aria-expanded="false">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
             <path d="M2.5 7.5C6.8 4 13.2 4 17.5 7.5M5.5 11C8.2 8.8 11.8 8.8 14.5 11M8.8 14.2C9.5 13.6 10.5 13.6 11.2 14.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
@@ -147,6 +147,7 @@ export class TaskbarComponent {
       startBtn?.setAttribute("aria-expanded", "false");
       this.flyoutOpen = !this.flyoutOpen;
       this.flyoutEl.hidden = !this.flyoutOpen;
+      qsBtn.setAttribute("aria-expanded", String(this.flyoutOpen));
     });
 
     document.addEventListener("click", (e) => {
@@ -162,6 +163,22 @@ export class TaskbarComponent {
       if (!this.flyoutEl.contains(e.target) && !qsBtn?.contains(e.target)) {
         this.flyoutOpen = false;
         this.flyoutEl.hidden = true;
+        qsBtn?.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (this.startMenu.isOpen) {
+        this.startMenu.close();
+        startBtn?.setAttribute("aria-expanded", "false");
+        startBtn?.focus();
+      }
+      if (this.flyoutOpen) {
+        this.flyoutOpen = false;
+        this.flyoutEl.hidden = true;
+        qsBtn?.setAttribute("aria-expanded", "false");
+        qsBtn?.focus();
       }
     });
   }

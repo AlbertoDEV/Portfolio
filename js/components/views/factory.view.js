@@ -17,7 +17,7 @@ export function renderFactoryView(container, factoryData) {
     </div>
 
     <section class="w11-cosmic-stage" aria-label="Representación cósmica del cerebro director y su marioneta de IA">
-      <div class="w11-brain-rig" id="w11-brain-rig" role="button" tabindex="0" title="Haz clic para acelerar la órbita cuántica">
+      <div class="w11-brain-rig" id="w11-brain-rig" role="button" tabindex="0" aria-label="Activar o desactivar Overclock Divino en la órbita cuántica" aria-pressed="false" title="Haz clic para acelerar la órbita cuántica">
         <div class="w11-cosmic-ring w11-cosmic-ring--outer" aria-hidden="true"></div>
         <div class="w11-cosmic-ring w11-cosmic-ring--middle" aria-hidden="true"></div>
         <div class="w11-cosmic-ring w11-cosmic-ring--inner" aria-hidden="true"></div>
@@ -98,7 +98,10 @@ export function renderFactoryView(container, factoryData) {
 
   const toggleOverclock = () => {
     overclocked = !overclocked;
-    if (rig) rig.classList.toggle("is-overclocked", overclocked);
+    if (rig) {
+      rig.classList.toggle("is-overclocked", overclocked);
+      rig.setAttribute("aria-pressed", String(overclocked));
+    }
     if (btn) {
       btn.setAttribute("aria-pressed", String(overclocked));
       btn.textContent = overclocked ? "🔥 Modo Deidad 8K: ACTIVADO" : "⚡ Activar Overclock Divino";

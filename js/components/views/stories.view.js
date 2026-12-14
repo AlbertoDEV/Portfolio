@@ -203,6 +203,7 @@ export function renderStoriesView(container, data, windowManager, repository) {
 
     const closeBtn = container.querySelector("#w11-lightbox-close-btn");
     if (closeBtn) {
+      closeBtn.focus();
       closeBtn.addEventListener("click", () => {
         expandedCapture = null;
         draw();
@@ -218,6 +219,13 @@ export function renderStoriesView(container, data, windowManager, repository) {
       });
     }
   }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && expandedCapture) {
+      expandedCapture = null;
+      draw();
+    }
+  });
 
   draw();
 }
