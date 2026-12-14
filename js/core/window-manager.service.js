@@ -28,10 +28,25 @@ export class WindowManagerService {
   open(id) {
     const win = this.windows.get(id);
     if (!win) return;
+    for (const other of this.windows.values()) {
+      if (other.id !== id && other.isOpen && !other.isMinimized) {
+        other.isMinimized = true;
+      }
+    }
     win.isOpen = true;
     win.isMinimized = false;
     win.zIndex = ++this.zCounter;
     this.activeId = id;
+    this.eventBus.emit("windows:changed", this.getState());
+  }
+
+  minimizeAll() {
+    for (const w of this.windows.values()) {
+      if (w.isOpen && !w.isMinimized) {
+        w.isMinimized = true;
+      }
+    }
+    this.activeId = null;
     this.eventBus.emit("windows:changed", this.getState());
   }
 

@@ -1,13 +1,13 @@
-import { EventBusService } from "./core/event-bus.service.js?v=15";
-import { ThemeService } from "./core/theme.service.js?v=15";
-import { WindowManagerService } from "./core/window-manager.service.js?v=15";
-import { PortfolioRepository } from "./data/portfolio.repository.js?v=15";
-import { DesktopComponent } from "./components/desktop.component.js?v=15";
-import { WindowShellComponent } from "./components/window-shell.component.js?v=15";
-import { StartMenuComponent } from "./components/start-menu.component.js?v=15";
-import { TaskbarComponent } from "./components/taskbar.component.js?v=15";
-import { BootLoginComponent } from "./components/boot-login.component.js?v=17";
-import { UnoAssistantComponent } from "./components/uno-assistant.component.js?v=17";
+import { EventBusService } from "./core/event-bus.service.js?v=18";
+import { ThemeService } from "./core/theme.service.js?v=18";
+import { WindowManagerService } from "./core/window-manager.service.js?v=18";
+import { PortfolioRepository } from "./data/portfolio.repository.js?v=18";
+import { DesktopComponent } from "./components/desktop.component.js?v=18";
+import { WindowShellComponent } from "./components/window-shell.component.js?v=18";
+import { StartMenuComponent } from "./components/start-menu.component.js?v=18";
+import { TaskbarComponent } from "./components/taskbar.component.js?v=18";
+import { BootLoginComponent } from "./components/boot-login.component.js?v=18";
+import { UnoAssistantComponent } from "./components/uno-assistant.component.js?v=18";
 
 class AppModule {
   constructor() {
@@ -66,6 +66,8 @@ class AppModule {
 
     const unoAssistant = new UnoAssistantComponent(
       document.getElementById("win11-uno-clippy"),
+      document.getElementById("win11-tour-lock"),
+      document.getElementById("win11-ghost-cursor"),
       this.windowManager
     );
 

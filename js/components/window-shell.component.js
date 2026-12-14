@@ -153,6 +153,7 @@ export class WindowShellComponent {
         if (!winEl || winEl.classList.contains("is-maximized")) return;
 
         this.windowManager.focus(id);
+        winEl.classList.add("is-dragging");
         handle.setPointerCapture(e.pointerId);
 
         const match = winEl.style.transform.match(/translate3d\(([-\d.]+)px,\s*([-\d.]+)px/);
@@ -180,6 +181,7 @@ export class WindowShellComponent {
         };
 
         const onPointerUp = () => {
+          winEl.classList.remove("is-dragging");
           handle.removeEventListener("pointermove", onPointerMove);
           handle.removeEventListener("pointerup", onPointerUp);
           this.windowManager.setPosition(id, curX, curY);

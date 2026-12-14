@@ -119,6 +119,11 @@
   pointer-events: auto;
   user-select: text;
   will-change: transform;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
+}
+
+.w11-window.is-dragging {
+  transition: none !important;
 }
 
 .w11-window.is-focused {
@@ -126,9 +131,15 @@
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.68);
 }
 
-.w11-window.is-closed,
-.w11-window.is-minimized {
+.w11-window.is-closed {
   display: none;
+}
+
+.w11-window.is-minimized {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(180px, 420px, 0) scale(0.72) !important;
 }
 
 .w11-window.is-maximized {
@@ -1684,7 +1695,7 @@
   font-size: 13px;
 }
 
-/* UNO flotante estilo Clippy */
+/* UNO flotante estilo Clippy / Hada */
 .w11-uno-clippy {
   position: fixed;
   right: 18px;
@@ -1694,32 +1705,107 @@
   align-items: flex-end;
   gap: 10px;
   max-width: min(370px, calc(100vw - 24px));
-  transition: right 0.35s ease, bottom 0.35s ease, transform 0.35s ease;
+  transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1), right 0.42s cubic-bezier(0.22, 1, 0.36, 1), top 0.42s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w11-uno-clippy.is-flipped {
+  flex-direction: row-reverse;
+}
+
+.w11-uno-clippy.is-flipped .w11-uno-avatar svg {
+  transform: scaleX(-1);
 }
 
 .w11-uno-clippy.is-pos-stories {
-  right: 28px;
-  bottom: calc(var(--taskbar-h) + 28px);
+  top: 22px;
+  right: 24px;
+  bottom: auto;
+  left: auto;
 }
 
 .w11-uno-clippy.is-pos-factory {
-  right: 54px;
-  bottom: calc(var(--taskbar-h) + 64px);
+  left: 22px;
+  bottom: calc(var(--taskbar-h) + 20px);
+  top: auto;
+  right: auto;
 }
 
 .w11-uno-clippy.is-pos-about {
-  right: 88px;
-  bottom: calc(var(--taskbar-h) + 96px);
+  top: 22px;
+  left: 22px;
+  bottom: auto;
+  right: auto;
 }
 
 .w11-uno-clippy.is-pos-contact {
-  right: 120px;
-  bottom: calc(var(--taskbar-h) + 124px);
+  top: 40%;
+  right: 22px;
+  bottom: auto;
+  left: auto;
 }
 
 .w11-uno-clippy.is-pos-recycle {
-  right: 148px;
-  bottom: calc(var(--taskbar-h) + 148px);
+  bottom: calc(var(--taskbar-h) + 22px);
+  right: 22px;
+  top: auto;
+  left: auto;
+}
+
+.w11-pixel-actor--fairy {
+  animation: w11UnoFairy 1.8s ease-in-out infinite;
+}
+
+@keyframes w11UnoFairy {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50% { transform: translate(0, -8px) rotate(3deg); }
+}
+
+/* Bloqueo de interacción y cursor fantasma durante transición del tour */
+.w11-tour-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  cursor: wait;
+  background: transparent;
+}
+
+.w11-tour-lock[hidden],
+.w11-ghost-cursor[hidden] {
+  display: none !important;
+}
+
+.w11-ghost-cursor {
+  position: fixed;
+  z-index: 920;
+  pointer-events: none;
+  transform: translate(-4px, -2px);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+.w11-ghost-cursor.is-clicking {
+  transform: translate(-4px, -2px) scale(0.84);
+}
+
+.w11-ghost-cursor.is-clicking::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--win-blue);
+  animation: w11GhostRipple 0.26s ease-out forwards;
+}
+
+.is-ghost-pressed {
+  transform: scale(0.92);
+  background: var(--win-blue-tint) !important;
+}
+
+@keyframes w11GhostRipple {
+  from { transform: scale(0.5); opacity: 1; }
+  to { transform: scale(1.8); opacity: 0; }
 }
 
 .w11-uno-bubble {
@@ -1794,6 +1880,8 @@
   .w11-uno-clippy.is-pos-contact,
   .w11-uno-clippy.is-pos-recycle {
     right: 12px;
+    left: auto;
+    top: auto;
     bottom: calc(var(--taskbar-h) + 10px);
   }
 }
@@ -1804,11 +1892,13 @@
   .w11-pixel-actor--spin,
   .w11-pixel-actor--hop,
   .w11-pixel-actor--shake,
+  .w11-pixel-actor--fairy,
   .w11-pixel-thread,
   .w11-pixel-cursor {
     animation: none !important;
   }
 
+  .w11-window,
   .w11-boot-overlay,
   .w11-boot-fill,
   .w11-uno-clippy {
