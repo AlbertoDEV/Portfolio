@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alberto GonzDev · Windows 11</title>
+  <meta
+    name="description"
+    content="Escritorio interactivo Windows 11 de Alberto GonzDev: Frontend, UX e Ingeniería de Factoría IA."
+  />
+  <meta property="og:title" content="Alberto GonzDev · Windows 11" />
+  <meta
+    property="og:description"
+    content="Portfolio interactivo simulando un PC real con Windows 11."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://albertodev.github.io/Portfolio/" />
+  <link rel="canonical" href="https://albertodev.github.io/Portfolio/" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Alberto GonzDev",
+      "jobTitle": "Líder de Ingeniería de Factoría IA · Frontend & UX",
+      "url": "https://albertodev.github.io/Portfolio/",
+      "sameAs": ["https://www.linkedin.com/in/alberto-gonz%C3%A1lez-dev/"]
+    }
+  </script>
+  <link rel="stylesheet" href="css/01-tokens.css?v=6" />
+  <link rel="stylesheet" href="css/02-base.css?v=6" />
+  <link rel="stylesheet" href="css/03-win11.css?v=6" />
+</head>
+<body>
+  <main id="win11-screen" class="win11-screen" aria-label="Escritorio de Windows 11">
+    <div id="win11-wallpaper" class="win11-wallpaper" aria-hidden="true"></div>
+    <div id="win11-desktop-grid" class="win11-desktop-grid" role="list" aria-label="Iconos del escritorio"></div>
+    <div id="win11-selection-box" class="win11-selection-box" hidden></div>
+    <div id="win11-windows" class="win11-windows-layer"></div>
+
+    <!-- Context Menu (Right Click on Desktop) -->
+    <div id="win11-context-menu" class="win11-context-menu" role="menu" hidden></div>
+
+    <!-- Start Menu -->
+    <section id="win11-start" class="win11-start" role="dialog" aria-label="Inicio" hidden></section>
+
+    <!-- Quick Settings Flyout -->
+    <section id="win11-quick-settings" class="win11-flyout" role="dialog" aria-label="Configuración rápida" hidden></section>
+
+    <!-- Taskbar -->
+    <footer id="win11-taskbar" class="win11-taskbar" aria-label="Barra de tareas"></footer>
+  </main>
+
+  <script type="module" src="js/app.module.js?v=6"></script>
+</body>
+</html>
