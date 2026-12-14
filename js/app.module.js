@@ -6,8 +6,8 @@ import { DesktopComponent } from "./components/desktop.component.js?v=18";
 import { WindowShellComponent } from "./components/window-shell.component.js?v=18";
 import { StartMenuComponent } from "./components/start-menu.component.js?v=18";
 import { TaskbarComponent } from "./components/taskbar.component.js?v=18";
-import { BootLoginComponent } from "./components/boot-login.component.js?v=18";
-import { UnoAssistantComponent } from "./components/uno-assistant.component.js?v=18";
+import { BootLoginComponent } from "./components/boot-login.component.js?v=19";
+import { UnoAssistantComponent } from "./components/uno-assistant.component.js?v=19";
 
 class AppModule {
   constructor() {

@@ -1795,7 +1795,7 @@
   height: 18px;
   border-radius: 50%;
   border: 2px solid var(--win-blue);
-  animation: w11GhostRipple 0.26s ease-out forwards;
+  animation: w11GhostRipple 0.38s ease-out forwards;
 }
 
 .is-ghost-pressed {

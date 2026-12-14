@@ -78,9 +78,9 @@ export class BootLoginComponent {
     const statusEl = this.hostEl.querySelector("#w11-boot-status");
 
     let pct = 0;
-    const stepMs = 45;
+    const stepMs = 90;
     const bootInterval = setInterval(() => {
-      pct = Math.min(100, pct + 4);
+      pct = Math.min(100, pct + 2);
       if (fillEl) fillEl.style.width = `${pct}%`;
       if (pctEl) pctEl.textContent = `${pct}%`;
       barEl?.setAttribute("aria-valuenow", String(pct));
@@ -92,7 +92,7 @@ export class BootLoginComponent {
         clearInterval(bootInterval);
         const nextTimer = setTimeout(() => {
           this.showLoginStage("Invitado", "••••••••", finish, false);
-        }, 220);
+        }, 550);
         this.timers.push(nextTimer);
       }
     }, stepMs);
@@ -119,26 +119,32 @@ export class BootLoginComponent {
     }
 
     let uIdx = 0;
-    const userTimer = setInterval(() => {
-      uIdx += 1;
-      if (userInput) userInput.value = targetUser.slice(0, uIdx);
-      if (uIdx >= targetUser.length) {
-        clearInterval(userTimer);
-        let pIdx = 0;
-        const passTimer = setInterval(() => {
-          pIdx += 1;
-          if (passInput) passInput.value = targetPass.slice(0, pIdx);
-          if (pIdx >= targetPass.length) {
-            clearInterval(passTimer);
-            if (loginStatus) loginStatus.textContent = "Acceso concedido. Pase y vea, Invitado (presupuesto aparte).";
-            const enterTimer = setTimeout(finish, 520);
-            this.timers.push(enterTimer);
-          }
-        }, 45);
-        this.timers.push(passTimer);
-      }
-    }, 65);
-    this.timers.push(userTimer);
+    const startTypingTimer = setTimeout(() => {
+      const userTimer = setInterval(() => {
+        uIdx += 1;
+        if (userInput) userInput.value = targetUser.slice(0, uIdx);
+        if (uIdx >= targetUser.length) {
+          clearInterval(userTimer);
+          const pauseBeforePass = setTimeout(() => {
+            let pIdx = 0;
+            const passTimer = setInterval(() => {
+              pIdx += 1;
+              if (passInput) passInput.value = targetPass.slice(0, pIdx);
+              if (pIdx >= targetPass.length) {
+                clearInterval(passTimer);
+                if (loginStatus) loginStatus.textContent = "Acceso concedido. Pase y vea, Invitado (presupuesto aparte).";
+                const enterTimer = setTimeout(finish, 1150);
+                this.timers.push(enterTimer);
+              }
+            }, 95);
+            this.timers.push(passTimer);
+          }, 250);
+          this.timers.push(pauseBeforePass);
+        }
+      }, 125);
+      this.timers.push(userTimer);
+    }, 450);
+    this.timers.push(startTypingTimer);
   }
 
   clearTimers() {
